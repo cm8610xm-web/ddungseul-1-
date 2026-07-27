@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>냥냥 영문법 연습장 🎀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-bg:#FFE7F0;
+    --pink-mid:#FFC2DA;
+    --pink-strong:#FF8FB6;
+    --pink-deep:#E8558E;
+    --plum:#5B3A50;
+    --cream:#FFFDF8;
+    --yellow:#FFE29A;
+    --mint:#BDEBD8;
+    --sky:#BEE3F7;
+    --lilac:#E3D2F5;
+    --ok:#5BAE7C;
+    --miss:#F0748E;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 8% 12%, rgba(255,255,255,.55) 0 3px, transparent 4px),
+      radial-gradient(circle at 32% 68%, rgba(255,255,255,.5) 0 2.5px, transparent 3.5px),
+      radial-gradient(circle at 62% 22%, rgba(255,255,255,.5) 0 3px, transparent 4px),
+      radial-gradient(circle at 84% 78%, rgba(255,255,255,.55) 0 2.5px, transparent 3.5px),
+      radial-gradient(circle at 48% 46%, rgba(255,255,255,.45) 0 2px, transparent 3px),
+      linear-gradient(180deg, var(--pink-bg), #FFF3E9 60%, var(--pink-bg));
+    background-size: 140px 140px, 160px 160px, 180px 180px, 150px 150px, 130px 130px, 100% 100%;
+    color:var(--plum);
+    font-family:'Gowun Dodum', sans-serif;
+    min-height:100vh;
+    padding:28px 16px 80px;
+  }
+  h1,h2,.display{font-family:'Jua', sans-serif; font-weight:400;}
+  .eng-label{font-family:'Baloo 2', sans-serif;}
+
+  /* ===== HEADER STICKER ===== */
+  .header-card{
+    max-width:1040px; margin:0 auto 22px; background:var(--cream);
+    border:4px dashed var(--pink-strong); border-radius:32px;
+    padding:20px 26px; position:relative; overflow:hidden;
+  }
+  .header-top{display:flex; align-items:center; gap:16px; flex-wrap:wrap; justify-content:space-between;}
+  .header-left{display:flex; align-items:center; gap:14px;}
+  .header-card h1{font-size:clamp(24px,4.4vw,36px); color:var(--pink-deep); margin:0; line-height:1.2;}
+  .header-card .sub{font-size:13px; color:var(--plum); opacity:.8; margin-top:4px;}
+  .scorechip{
+    background:var(--yellow); border:3px solid var(--pink-strong); border-radius:20px;
+    padding:8px 16px; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:14px; color:var(--plum);
+    white-space:nowrap;
+  }
+  .mascot{width:64px; height:64px; flex:none;}
+
+  /* ===== SCHEDULE / CHEATSHEET ===== */
+  .cheat-wrap{
+    max-width:1040px; margin:0 auto 26px; background:var(--cream);
+    border:3px solid var(--sky); border-radius:24px; padding:16px 18px 18px;
+  }
+  .cheat-cap{font-family:'Baloo 2',sans-serif; font-weight:700; font-size:13px; color:var(--pink-deep); margin-bottom:10px;}
+  table.schedule{width:100%; border-collapse:separate; border-spacing:0 6px; font-size:13px;}
+  table.schedule th{font-family:'Baloo 2',sans-serif; font-size:11px; text-transform:uppercase; color:var(--pink-deep); text-align:left; padding:2px 10px;}
+  table.schedule td{padding:8px 10px; background:#fff; border-top:2px solid var(--pink-mid); border-bottom:2px solid var(--pink-mid);}
+  table.schedule tr td:first-child{border-left:2px solid var(--pink-mid); border-radius:12px 0 0 12px;}
+  table.schedule tr td:last-child{border-right:2px solid var(--pink-mid); border-radius:0 12px 12px 0;}
+  table.schedule .formula{font-family:'Baloo 2',sans-serif; font-weight:700; white-space:nowrap;}
+  table.schedule .formula .S{color:#4E86C4;} table.schedule .formula .V{color:#C48A2E;}
+  table.schedule .formula .O{color:#D06B57;} table.schedule .formula .C{color:#3F9C63;}
+  table.schedule .num{font-family:'Baloo 2',sans-serif; color:var(--pink-deep); font-weight:700;}
+
+  /* ===== NAV ===== */
+  .navgroup{max-width:1040px; margin:0 auto 10px;}
+  .navgroup .glabel{font-family:'Baloo 2',sans-serif; font-size:11px; color:var(--pink-deep); margin:10px 2px 6px; letter-spacing:.02em;}
+  nav.sheetnav{display:flex; flex-wrap:wrap; gap:8px;}
+  nav.sheetnav button{
+    font-family:'Baloo 2', sans-serif; font-size:12.5px; background:#fff; color:var(--pink-deep);
+    border:2px solid var(--pink-mid); padding:8px 14px; cursor:pointer; border-radius:16px; font-weight:700;
+  }
+  nav.sheetnav button:hover{background:var(--pink-mid);}
+  nav.sheetnav button.active{background:var(--pink-strong); color:#fff; border-color:var(--pink-strong);}
+
+  main{max-width:1040px; margin:20px auto 0;}
+  section.sheet{display:none;}
+  section.sheet.active{display:block;}
+
+  .sheet-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px; margin-bottom:4px;}
+  .sheet-head h2{font-size:22px; margin:0; color:var(--pink-deep);}
+  .sheet-head .scale{font-family:'Baloo 2',sans-serif; font-size:12px; color:var(--plum); background:var(--yellow); padding:4px 12px; border-radius:12px;}
+  .sheet-desc{font-size:13.5px; color:var(--plum); opacity:.85; max-width:700px; margin:8px 0 6px; line-height:1.6;}
+
+  .formula-line{display:flex; gap:6px; align-items:center; margin:10px 0 16px; font-family:'Baloo 2', sans-serif; font-size:17px;}
+  .fblk{padding:6px 13px; border-radius:14px; font-weight:700; color:#fff;}
+  .fblk.S{background:#6FA8DC;} .fblk.V{background:#E0A94E;} .fblk.O{background:#E08A75;} .fblk.C{background:#6BBF8A;}
+  .fplus{color:var(--pink-mid); font-size:15px;}
+
+  .theory{
+    background:#fff; border:2px dashed var(--mint); border-radius:18px;
+    padding:14px 18px; font-size:13.8px; line-height:1.75; margin-bottom:18px;
+  }
+  .theory b{color:var(--pink-deep);}
+
+  .ruler{display:flex; gap:4px; margin:10px 0 20px; flex-wrap:wrap;}
+  .ruler .paw{font-size:16px; opacity:.35; filter:grayscale(1);}
+  .ruler .paw.done{opacity:.7; filter:none;}
+  .ruler .paw.correct{opacity:1; filter:none;}
+
+  /* ===== CARD ===== */
+  .card{
+    background:var(--cream); color:var(--plum); border-radius:22px; padding:22px 22px 20px; margin-bottom:20px;
+    position:relative; border:3px solid var(--pink-mid); box-shadow:0 6px 0 rgba(255,143,182,.35);
+  }
+  .card::before{
+    content:attr(data-num); position:absolute; top:-14px; left:20px; background:var(--pink-strong); color:#fff;
+    font-family:'Baloo 2',sans-serif; font-size:11px; font-weight:700; padding:4px 12px; border-radius:12px;
+  }
+  .kr-prompt{font-size:17.5px; font-weight:500; line-height:1.5; margin:8px 0 14px;}
+
+  .formpick{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .formpick button{
+    font-family:'Baloo 2', sans-serif; font-size:13px; width:50px; height:40px;
+    border:2px solid var(--pink-strong); background:#fff; color:var(--pink-deep); cursor:pointer; border-radius:14px; font-weight:700;
+  }
+  .formpick button.correct{background:var(--ok); color:#fff; border-color:var(--ok);}
+  .formpick button.wrong{background:var(--miss); color:#fff; border-color:var(--miss);}
+  .formpick button:disabled{cursor:default; opacity:.9;}
+  .form-explain{font-size:12.5px; color:#6b5060; display:none; margin:-4px 0 14px; font-family:'Baloo 2',sans-serif; line-height:1.6;}
+  .form-explain.show{display:block;}
+
+  .card textarea{
+    width:100%; min-height:60px; resize:vertical; font-family:'Baloo 2', sans-serif; font-size:16px;
+    padding:10px 14px; border:2px solid var(--pink-strong); border-radius:14px; background:#fff; color:var(--plum);
+  }
+  .card textarea:focus{outline:2px solid var(--sky); outline-offset:1px;}
+  .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; align-items:center;}
+  .btn{
+    font-family:'Baloo 2', sans-serif; font-size:12.5px; letter-spacing:.02em; padding:10px 18px;
+    border:2px solid var(--pink-strong); background:var(--pink-strong); color:#fff; cursor:pointer; border-radius:16px; font-weight:700;
+  }
+  .btn.secondary{background:#fff; color:var(--pink-deep);}
+  .btn.done-toggle{background:#fff; color:var(--ok); border-color:var(--ok);}
+  .btn.done-toggle.on{background:var(--ok); color:#fff;}
+  .btn:hover{opacity:.85; transform:translateY(-1px);}
+
+  .feedback{
+    margin-top:14px; padding:12px 16px; background:#FFF6EC; border:2px dashed var(--yellow); border-radius:16px;
+    display:none; font-family:'Baloo 2', sans-serif; font-size:13px; line-height:1.8;
+  }
+  .feedback.show{display:block;}
+  .feedback .lbl{color:#9a8a6a; font-size:10px; letter-spacing:.06em; display:block; margin-bottom:2px;}
+  .feedback .model{font-size:15px; color:var(--plum); margin-bottom:8px; font-family:'Baloo 2',sans-serif;}
+  .diffline span.match{color:var(--ok);}
+  .diffline span.miss{color:var(--miss); text-decoration:underline wavy var(--miss);}
+  .simscore{color:var(--pink-deep); font-weight:700;}
+
+  /* ===== QUIZ CARD ===== */
+  .qcard{
+    background:var(--cream); color:var(--plum); border-radius:22px; padding:20px 22px; margin-bottom:16px;
+    position:relative; border:3px solid var(--sky); box-shadow:0 6px 0 rgba(190,227,247,.6);
+  }
+  .qcard::before{
+    content:attr(data-num); position:absolute; top:-14px; left:20px; background:var(--sky); color:var(--plum);
+    font-family:'Baloo 2',sans-serif; font-size:11px; font-weight:700; padding:4px 12px; border-radius:12px;
+  }
+  .qtext{font-size:16px; font-weight:500; margin:6px 0 14px; line-height:1.5;}
+  .qopts{display:flex; flex-wrap:wrap; gap:8px;}
+  .qopts button{
+    font-family:'Gowun Dodum', sans-serif; font-size:13.5px; padding:9px 15px; border:2px solid var(--pink-strong);
+    background:#fff; color:var(--pink-deep); cursor:pointer; border-radius:16px;
+  }
+  .qopts button.correct{background:var(--ok); color:#fff; border-color:var(--ok);}
+  .qopts button.wrong{background:var(--miss); color:#fff; border-color:var(--miss);}
+  .qopts button:disabled{cursor:default;}
+  .qexplain{font-size:12.5px; color:#6b5060; margin-top:12px; display:none; font-family:'Baloo 2',sans-serif; line-height:1.7; border-top:2px dashed var(--pink-mid); padding-top:10px;}
+  .qexplain.show{display:block;}
+
+  .compare-pair{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  @media (max-width:760px){.compare-pair{grid-template-columns:1fr;}}
+  .compare-pair .half{border:2px dashed var(--pink-strong); padding:14px; border-radius:18px;}
+  .compare-pair .half h4{margin:0 0 8px; font-family:'Baloo 2',sans-serif; font-size:11px; letter-spacing:.05em; color:var(--pink-deep);}
+
+  footer{max-width:1040px; margin:40px auto 0; font-family:'Baloo 2', sans-serif; font-size:11.5px; color:var(--pink-deep); text-align:center; opacity:.75;}
+
+  @media (max-width:640px){ .header-top{flex-direction:column; align-items:flex-start;} }
+</style>
+</head>
+<body>
+
+<div class="header-card">
+  <div class="header-top">
+    <div class="header-left">
+      <svg class="mascot" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="58" rx="34" ry="30" fill="#fff" stroke="#E8558E" stroke-width="3"/>
+        <path d="M22 40 L14 14 L40 30 Z" fill="#fff" stroke="#E8558E" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M78 40 L86 14 L60 30 Z" fill="#fff" stroke="#E8558E" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="38" cy="54" r="4" fill="#5B3A50"/>
+        <circle cx="62" cy="54" r="4" fill="#5B3A50"/>
+        <path d="M46 66 Q50 70 54 66" stroke="#5B3A50" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="6" y1="58" x2="26" y2="60" stroke="#5B3A50" stroke-width="1.6"/>
+        <line x1="6" y1="66" x2="26" y2="66" stroke="#5B3A50" stroke-width="1.6"/>
+        <line x1="74" y1="60" x2="94" y2="58" stroke="#5B3A50" stroke-width="1.6"/>
+        <line x1="74" y1="66" x2="94" y2="66" stroke="#5B3A50" stroke-width="1.6"/>
+        <g transform="translate(70,32) rotate(20)">
+          <path d="M0 0 L-12 -8 L-12 8 Z" fill="#FF8FB6" stroke="#E8558E" stroke-width="2"/>
+          <path d="M0 0 L12 -8 L12 8 Z" fill="#FF8FB6" stroke="#E8558E" stroke-width="2"/>
+          <circle cx="0" cy="0" r="4.5" fill="#FFE29A" stroke="#E8558E" stroke-width="2"/>
+        </g>
+      </svg>
+      <div>
+        <h1>냥냥 영문법 연습장</h1>
+        <div class="sub">품사 · 구성요소 · 1~5형식 · 구 · 절을 한 권으로! 🐾</div>
+      </div>
+    </div>
+    <div class="scorechip" id="overallScore">0 / 0 완료</div>
+  </div>
+</div>
+
+<div class="cheat-wrap">
+  <div class="cheat-cap">🎀 오늘의 형식 공식표 (헷갈리면 여기 보기!)</div>
+  <table class="schedule">
+    <thead><tr><th>형식</th><th>공식</th><th>동사 성격</th><th>핵심 포인트</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1형식</td><td class="formula"><span class="S">S</span> + <span class="V">V</span></td><td>완전자동사</td><td>목적어·보어 없이 완전 (있다)</td></tr>
+      <tr><td class="num">2형식</td><td class="formula"><span class="S">S</span> + <span class="V">V</span> + <span class="C">C</span></td><td>불완전자동사</td><td><b>S = C</b> (이다)</td></tr>
+      <tr><td class="num">3형식</td><td class="formula"><span class="S">S</span> + <span class="V">V</span> + <span class="O">O</span></td><td>완전타동사</td><td>목적어 있음, S ≠ O</td></tr>
+      <tr><td class="num">4형식</td><td class="formula"><span class="S">S</span> + <span class="V">V</span> + <span class="O">IO</span> + <span class="O">DO</span></td><td>수여동사</td><td><b>IO ≠ DO</b></td></tr>
+      <tr><td class="num">5형식</td><td class="formula"><span class="S">S</span> + <span class="V">V</span> + <span class="O">O</span> + <span class="C">OC</span></td><td>불완전타동사</td><td><b>O = OC</b></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div id="navWrap"></div>
+<main id="main"></main>
+<footer>🎀 이 교재의 예문을 바탕으로 만든 연습장이에요. 영작 정답은 예시일 뿐, 의미가 통하면 표현이 달라도 괜찮아요!</footer>
+
+<script>
+/* ============ DATA ============ */
+
+const POS_SECTIONS = [
+  { id:'n-noun', title:'1. 명사', desc:'사람·동물·사물·개념을 가리키는 말. 주어·목적어·보어 자리에 모두 들어갈 수 있어요.',
+    theory:'명사 뒤에 <b>은/는/이/가</b>가 붙으면 주어, <b>을/를</b>이 붙으면 목적어예요. 전치사 뒤에도 명사가 옵니다.',
+    quizItems:[ {q:'다음 중 명사가 아닌 것은?', opts:['Coffee','Tree','Water','Like','Air'], answer:3,
+      explain:'Like는 "좋아하다"라는 동사(또는 전치사)로 쓰여요. 나머지는 모두 명사입니다.'} ],
+    items:[
+      {kr:'내 친구는 부유하다.', en:'My friend is rich.'},
+      {kr:'내 친구는 학생이다.', en:'My friend is a student.'},
+      {kr:'우리는 행복하다.', en:'We are happy.'},
+    ] },
+  { id:'n-adj', title:'2. 형용사', desc:'사람·사물의 성질이나 상태를 설명하는 말 (~한, ~의). 명사를 꾸미거나 보어 역할을 해요.',
+    theory:'형용사는 명사를 <b>수식</b>하거나 <b>보어</b> 역할을 합니다. 하지만 <u>주어</u> 자리에는 절대 들어갈 수 없어요!',
+    quizItems:[ {q:'형용사의 특징으로 올바르지 않은 것은?', opts:['사람·사물의 성질을 설명한다','~한, ~의 로 해석된다','명사를 수식할 수 있다','보어 역할을 할 수 있다','문장 속에서 주어로 쓰일 수 있다'], answer:4,
+      explain:'형용사는 명사가 아니므로 주어 자리에 들어갈 수 없어요.'} ],
+    items:[
+      {kr:'이것은 아름다운 꽃이다.', en:'This is a beautiful flower.'},
+      {kr:'나는 어제 근사한 음식점에 갔다.', en:'I went to a fancy restaurant yesterday.'},
+      {kr:'그는 아름다운 꽃을 샀다.', en:'He bought a beautiful flower.'},
+    ] },
+  { id:'n-verb', title:'3. 동사', desc:'사람·사물의 동작이나 상태를 나타내는 말. 주어 뒤, 목적어 앞에 위치해요.',
+    theory:'동사는 <b>자동사(Vi, 목적어 필요없음)</b>와 <b>타동사(Vt, 목적어 필요함)</b>로 나뉘어요. get은 뒤에 오는 말에 따라 "가다(1형식)/되다+형용사(2형식)/얻다+명사(3형식)"로 뜻이 바뀌니 조심!',
+    quizItems:[ {q:'Get 뒤에 명사가 오면 무슨 뜻일까요?', opts:['가다','되다','얻다'], answer:2,
+      explain:'get + 명사 = "얻다" (3형식). get + 형용사 = "되다" (2형식) 와 헷갈리지 마세요.'} ],
+    items:[
+      {kr:'나는 앤을 매우 사랑한다.', en:'I love Ann very much.'},
+      {kr:'그의 허리둘레가 늘었다.', en:'His waistline increased.'},
+      {kr:'지원은 친구들과 운동장에서 축구 연습을 했다.', en:'Jiwon practiced soccer with friends at the playground.'},
+    ] },
+  { id:'n-adv', title:'4. 부사', desc:'동사·형용사·다른 부사·문장 전체를 꾸며주는 말 (~하게, ~히). 명사는 절대 꾸미지 않아요.',
+    theory:'부사는 어떤 <b>구성요소(주어·목적어·보어)</b>도 될 수 없는, 순수하게 꾸며만 주는 말이에요. 위치는 비교적 자유롭지만, 동사는 보통 바로 뒤에서, 문장 전체는 맨 앞에서 꾸며줍니다.',
+    quizItems:[ {q:'다음 중 부사의 수식을 받지 않는 것은?', opts:['동사','형용사','명사','다른 부사','문장 전체'], answer:2,
+      explain:'부사는 명사를 수식하지 못해요. 명사를 꾸미는 건 형용사의 역할입니다.'} ],
+    items:[
+      {kr:'나는 편하게 잤다.', en:'I slept comfortably.'},
+      {kr:'나의 여동생은 피아노를 매우 잘 쳤다.', en:'My sister played the piano very well.'},
+    ] },
+  { id:'n-prep', title:'5. 전치사', desc:'명사 앞에 쓰여 "전치사+명사(전명구)"를 만들고, 형용사 또는 부사 역할을 해요.',
+    theory:'전명구가 <b>명사 바로 뒤</b>에서 명사를 꾸미면 형용사 역할, 그 외 자리(문장 맨 앞이나 동사 수식)에서는 <b>부사</b> 역할을 합니다.',
+    quizItems:[ {q:'전명구가 명사 바로 뒤에서 그 명사를 꾸며줄 때는 무슨 역할일까요?', opts:['형용사 역할','부사 역할'], answer:0,
+      explain:'명사를 직접 꾸미는 전명구는 형용사 역할이에요. 문장 전체나 동사를 꾸미면 부사 역할입니다.'} ],
+    items:[
+      {kr:'구름 위로 새들이 난다.', en:'Birds fly above the clouds.'},
+      {kr:'우리는 2시간 동안 테니스를 쳤다.', en:'We played tennis for two hours.'},
+      {kr:'그는 두려움 없는 용감한 소년이다.', en:'He is a brave boy without fear.'},
+    ] },
+  { id:'n-conj', title:'6. 접속사', desc:'단어·구·절·문장을 이어주는 말. 등위접속사(and, but, or, so)와 종속접속사로 나뉘어요.',
+    theory:'등위접속사는 대등한 것끼리 <b>가운데</b>서 연결합니다. 종속접속사는 "종속접속사+S+V" 모양으로 <b>절</b>을 만들고, 문장 맨 앞이나 가운데에 올 수 있어요.',
+    quizItems:[ {q:'다음 중 등위접속사가 아닌 것은?', opts:['and','but','or','so','to'], answer:4,
+      explain:'to는 접속사가 아니라 to부정사를 만드는 말이에요. 등위접속사는 and, but, or, so 입니다.'} ],
+    items:[
+      {kr:'톰과 제리는 늘 싸운다.', en:'Tom and Jerry fight all the time.'},
+      {kr:'우리는 영어와 다른 외국어를 배워야 한다.', en:'We should learn English and another foreign language.'},
+      {kr:'비록 네가 그것을 싫어할지라도, 너는 거기에 가야만 한다.', en:'Even if you don\'t like it, you have to go there.'},
+      {kr:'네가 그것을 결심하는 한, 너는 모든 것을 할 수 있다.', en:'As long as you decide it, you can do everything.'},
+    ] },
+  { id:'n-pron', title:'7. 대명사', desc:'명사를 대신하는 말. 문장 속에서 명사와 똑같은 역할(주어·목적어·보어)을 해요.',
+    theory:'<b>소유격</b> 대명사(my, your...)는 형용사 역할만 가능해요(보어 불가). <b>목적격</b> 대명사(him, her...)는 목적어·보어·전치사의 목적어 자리에 쓸 수 있어요.',
+    quizItems:[ {q:'소유격 대명사가 할 수 있는 역할은?', opts:['형용사 역할만 가능','보어 역할도 가능','주어 역할도 가능'], answer:0,
+      explain:'소유격(my, his, her...)은 뒤에 명사를 데려오는 형용사 역할만 합니다.'} ],
+    items:[
+      {kr:'그녀는 그를 위해 저녁을 준비했다.', en:'She made dinner for him.'},
+      {kr:'그는 나의 제의를 거절했다.', en:'He refused my offer.'},
+      {kr:'나는 아버지를 사랑하고, 아버지도 나를 사랑한다.', en:'I love my father, and he loves me, too.'},
+    ] },
+];
+
+const QUIZ_SECTIONS = {
+  components: { id:'components', kind:'quiz', title:'8. 구성요소 총정리', withForm:true,
+    desc:'문장을 이루는 네 가지 구성요소(주어·술어·목적어·보어)를 확실히 정리합니다.',
+    theory:`<b>주어(S)</b>: 명사류(명사/대명사/명사구/명사절), 조사 "은,는,이,가", 동사 <u>앞</u>.<br>
+      <b>술어(V)</b>: 동사(be동사/조동사/일반동사).<br>
+      <b>목적어(O)</b>: 명사류, 조사 "을,를", <u>타동사</u> 뒤.<br>
+      <b>보어(C)</b>: 명사 또는 형용사만! 주격보어(2형식) / 목적격보어(5형식).`,
+    items:[
+      {q:'다음 중 주어 자리에 올 수 없는 것은?', opts:['명사','명사구','명사절','전명구(전치사+명사)','대명사'], answer:3,
+       explain:'전명구는 형용사·부사 역할만 하므로 주어가 될 수 없어요.'},
+      {q:'빈칸에 들어갈 수 없는 것은? "____ was very happy."', opts:['Jin','Ms. Kim','she','Mary\'s boyfriend','in the sky'], answer:4,
+       explain:'"in the sky"는 전명구(부사구)라서 주어 자리에 못 들어가요.'},
+      {q:'보어가 될 수 있는 품사가 아닌 것은?', opts:['명사','형용사','부사'], answer:2,
+       explain:'보어는 명사·형용사만 가능! 부사는 어떤 구성요소도 될 수 없어요.'},
+      {q:'"Father is in the park"에서 명사는 몇 개?', opts:['1개','2개','3개'], answer:1,
+       explain:'Father(주어)와 park(전치사의 목적어) — 총 2개예요.'},
+    ]
+  }
+};
+
+const FORM_SECTIONS = [
+  { id:'form1', kind:'sentence', withForm:true, title:'9. 1형식 — S + V', formula:['S','V'],
+    desc:'주어와 술어만으로 완전한 문장. 뒤에 오는 전명구·부사(구)는 문장 성분이 아니에요.',
+    theory:'be동사가 <b>"있다"</b>로 해석되면 보어 없는 1형식이에요.',
+    items:[
+      {kr:'고양이가 지붕 위에 있다.', en:'A cat is on the roof.', form:1, why:'be동사=있다, on the roof는 전명구(부사구) → 1형식'},
+      {kr:'새들이 하늘에서 난다.', en:'Birds fly in the sky.', form:1, why:'fly는 자동사, in the sky는 부사구 → 1형식'},
+      {kr:'그는 미국에 갔다.', en:'He went to America.', form:1, why:'went는 자동사, to America는 부사구 → 1형식'},
+      {kr:'나는 잤다.', en:'I slept.', form:1, why:'목적어·보어 없이 완전 → 1형식'},
+    ] },
+  { id:'form2', kind:'sentence', withForm:true, title:'10. 2형식 — S + V + C', formula:['S','V','C'],
+    desc:'주격보어가 있는 문장. 핵심은 S = C.',
+    theory:'be동사=<b>"이다"</b>일 때 보어(명사/형용사)가 옵니다. get+형용사=2형식(되다).',
+    items:[
+      {kr:'그녀는 영어 선생님이다.', en:'She is an English teacher.', form:2, why:'She = an English teacher → 2형식'},
+      {kr:'나의 아버지는 의사가 되었다.', en:'My father became a doctor.', form:2, why:'My father = a doctor → 2형식'},
+      {kr:'그녀는 아름답다.', en:'She is beautiful.', form:2, why:'주격보어(형용사) → 2형식'},
+      {kr:'나는 기분이 좋아졌다.', en:'I get happy.', form:2, why:'get+형용사="되다" → 2형식'},
+    ] },
+  { id:'form3', kind:'sentence', withForm:true, title:'11. 3형식 — S + V + O', formula:['S','V','O'],
+    desc:'타동사 뒤에 목적어 하나. 주어와 목적어는 서로 다른 대상.',
+    theory:'목적어 뒤 "for+명사" 같은 전명구는 <b>부사구</b>일 뿐, 여전히 3형식이에요.',
+    items:[
+      {kr:'연구원들은 휴대폰 기업을 연구했다.', en:'Researchers studied a phone company.', form:3, why:'a phone company=목적어 → 3형식'},
+      {kr:'모두가 그녀를 좋아한다.', en:'Everyone likes her.', form:3, why:'her=목적어 → 3형식'},
+      {kr:'나는 약간의 돈을 얻었다.', en:'I got some money.', form:3, why:'get+명사="얻다" → 3형식'},
+      {kr:'그는 나의 제의를 거절했다.', en:'He refused my offer.', form:3, why:'my offer=목적어 → 3형식'},
+    ] },
+  { id:'form4', kind:'sentence', withForm:true, title:'12. 4형식 — S + V + IO + DO', formula:['S','V','O','O'],
+    desc:'"~에게 ~를 주다" 뜻의 수여동사 문장. IO ≠ DO.',
+    theory:'대표동사는 <b>give형(주다)</b>. make도 "~에게 ~를 만들어주다" 뜻이면 4형식.',
+    items:[
+      {kr:'그는 그의 아들에게 빵을 좀 만들어 주었다.', en:'He made his son some bread.', form:4, why:'his son ≠ some bread → 4형식'},
+      {kr:'나는 내 남동생에게 케이크를 만들어 주었다.', en:'I made my brother a cake.', form:4, why:'my brother ≠ a cake → 4형식'},
+      {kr:'나는 그녀에게 선물을 주었다.', en:'I gave her a present.', form:4, why:'her ≠ a present → 대표 수여동사 give → 4형식'},
+    ] },
+  { id:'form5', kind:'sentence', withForm:true, title:'13. 5형식 — S + V + O + OC', formula:['S','V','O','C'],
+    desc:'목적격보어가 있는 문장. 핵심은 O = OC.',
+    theory:'대표동사: <b>make, call, think, name, elect, consider</b>. O=OC 관계를 꼭 확인!',
+    items:[
+      {kr:'나는 그를 정직하다고 생각한다.', en:'I think him honest.', form:5, why:'him = honest → 5형식'},
+      {kr:'그들은 그 소년을 딕이라고 부른다.', en:'They call the boy Dick.', form:5, why:'the boy = Dick → 5형식'},
+      {kr:'경험은 성숙한 사람을 현명하게 만든다.', en:'Experience makes a full man wise.', form:5, why:'a full man = wise → 5형식'},
+      {kr:'나는 내 남동생을 의사로 만들었다.', en:'I made my brother a doctor.', form:5, why:'my brother = a doctor → 5형식 (4형식 예문과 비교!)'},
+    ] },
+];
+
+const COMPARE_PAIRS = [
+  { note:'같은 "made+목적어+목적어" 모양! 둘째 목적어가 첫째와 <b>같은 대상(=)</b>인지 <b>다른 대상(≠)</b>인지로 형식이 갈려요.',
+    left:{kr:'나는 내 남동생에게 케이크를 만들어 주었다.', en:'I made my brother a cake.', form:4, why:'my brother ≠ a cake → 4형식'},
+    right:{kr:'나는 내 남동생을 의사로 만들었다.', en:'I made my brother a doctor.', form:5, why:'my brother = a doctor → 5형식'} },
+  { note:'목적격보어 자리엔 형용사도 올 수 있어요. 형용사가 오면 항상 5형식!',
+    left:{kr:'그는 나에게 저녁을 만들어 주었다.', en:'He made me dinner.', form:4, why:'me ≠ dinner → 4형식'},
+    right:{kr:'그 소식은 나를 슬프게 만들었다.', en:'The news made me sad.', form:5, why:'me = sad(형용사) → 5형식'} },
+];
+
+const FINAL_ITEMS = [
+  {kr:'그녀는 그를 위해 저녁을 준비했다.', en:'She made dinner for him.', form:3, why:'dinner만 목적어, for him은 부사구 → 3형식'},
+  {kr:'톰과 제리는 늘 싸운다.', en:'Tom and Jerry fight all the time.', form:1, why:'fight=자동사, all the time=부사구 → 1형식'},
+  {kr:'그들은 그 소년을 딕이라고 부른다.', en:'They call the boy Dick.', form:5, why:'the boy=Dick → 5형식'},
+  {kr:'나는 그를 정직하다고 생각한다.', en:'I think him honest.', form:5, why:'him=honest → 5형식'},
+  {kr:'그의 허리둘레가 늘었다.', en:'His waistline increased.', form:1, why:'완전한 문장 → 1형식'},
+  {kr:'나는 내 남동생에게 케이크를 만들어 주었다.', en:'I made my brother a cake.', form:4, why:'my brother ≠ a cake → 4형식'},
+];
+
+const PHRASE_SECTIONS = [
+  { id:'p-noun', title:'14. 명사구', desc:'두 단어 이상이 모여 명사 역할을 하는 것. 명사와 똑같이 주어·목적어·보어·전치사의 목적어가 될 수 있어요.',
+    theory:'<b>to부정사</b>(~하는 것)와 <b>동명사(Ving)</b>(~하는 것) 모두 명사구를 만들 수 있어요. 단, to부정사는 전치사의 목적어 자리엔 못 오지만 동명사는 가능해요!',
+    quizItems:[ {q:'to부정사가 전치사 뒤(전치사의 목적어)에 올 수 있나요?', opts:['가능하다','불가능하다'], answer:1,
+      explain:'to부정사는 전치사의 목적어 자리에 쓸 수 없어요. 그 자리엔 동명사를 씁니다.'} ],
+    items:[
+      {kr:'나의 취미는 TV를 보는 것이다.', en:'My hobby is watching TV.'},
+      {kr:'나는 해외에 가고 싶다.', en:'I want to go abroad.'},
+      {kr:'축구 경기를 보는 것은 신난다.', en:'Watching a soccer game is exciting.'},
+    ] },
+  { id:'p-adj', title:'15. 형용사구', desc:'두 단어 이상이 모여 명사를 수식하는 것. 전명구/to부정사는 명사 뒤에서만, 분사(Ving/Ved)는 앞뒤 모두 가능해요.',
+    theory:'<b>전명구</b>와 <b>to부정사</b>는 명사 <u>뒤</u>에서만 수식. <b>현재분사(Ving)</b>·<b>과거분사(Ved)</b>는 한 단어면 앞에서, 여러 단어면 뒤에서 수식해요.',
+    quizItems:[ {q:'Ving/Ved 뒤에 단어가 더 붙어서 길어지면, 명사를 앞/뒤 중 어디서 꾸밀까요?', opts:['앞에서','뒤에서'], answer:1,
+      explain:'한 단어짜리 분사는 앞에서(sleeping baby), 길어지면 뒤에서(baby sleeping on the floor) 꾸며요.'} ],
+    items:[
+      {kr:'테이블 위에 있는 책은 내 것이다.', en:'The book on the table is mine.'},
+      {kr:'기타를 치는 소녀는 내 여동생이다.', en:'The girl playing the guitar is my sister.'},
+      {kr:'나는 한국에서 만들어진 카메라를 가지고 있다.', en:'I have the camera made in Korea.'},
+    ] },
+  { id:'p-adv', title:'16. 부사구', desc:'두 단어 이상이 모여 동사·문장 전체를 수식하는 것. 전명구, to부정사(~하기 위해), 분사구문 등이 있어요.',
+    theory:'to부정사가 <b>"~하기 위해서"</b>로 해석되며 문장에서 없어도 문장이 성립하면 부사구(부사적 용법)예요.',
+    quizItems:[ {q:'부사구가 수식할 수 없는 것은?', opts:['동사','형용사','다른 부사','문장 전체','명사'], answer:4,
+      explain:'부사(구)는 명사를 절대 수식하지 않아요.'} ],
+    items:[
+      {kr:'나는 여름에 해변에 갔다.', en:'I got to the beach in the summer.'},
+      {kr:'우리는 원숭이를 보기 위해 동물원에 간다.', en:'We go to the zoo to see a monkey.'},
+    ] },
+];
+
+const CLAUSE_SECTIONS = [
+  { id:'c-noun', title:'17. 명사절', desc:'"종속접속사+S+V"가 문장에서 명사 역할(주어·목적어·보어)을 하는 것.',
+    theory:'대표: <b>That+S+V</b>(~하는 것, 완전한 문장) / <b>whether(if)+S+V</b>(~인지 아닌지) / <b>What+S+V</b>(~하는 것, 불완전한 문장). 목적어 자리의 that은 생략 가능해요.',
+    quizItems:[ {q:'명사절이 목적어 자리에 있을 때 that을 생략할 수 있나요?', opts:['가능하다','불가능하다'], answer:0,
+      explain:'S+Vt+(that)+S+V 처럼 목적어 자리의 that은 생략 가능해요. (보어 자리는 생략 불가)'} ],
+    items:[
+      {kr:'그가 정직한 것은 사실이다.', en:'That he is honest is true.'},
+      {kr:'나는 그녀가 매우 신중하다고 생각한다.', en:'I think that she is very careful.'},
+      {kr:'그것이 내가 말하고 싶은 것이다.', en:'That is what I want to say.'},
+    ] },
+  { id:'c-adj', title:'18. 형용사절 (관계사절)', desc:'"종속접속사+S+V"가 명사를 뒤에서 수식하는 것. 관계대명사절과 관계부사절이 있어요.',
+    theory:'<b>관계대명사</b>(who, whom, which, that)는 뒤에 <u>불완전한</u> 문장. <b>관계부사</b>(where, why, when, how)는 뒤에 <u>완전한</u> 문장이 와요. 형용사절은 보어 역할은 못 하고 오직 명사 수식만!',
+    quizItems:[ {q:'형용사절(관계사절)이 할 수 없는 역할은?', opts:['명사를 뒤에서 수식','보어 역할'], answer:1,
+      explain:'형용사절은 명사 수식만 가능하고 보어로는 쓰이지 않아요.'} ],
+    items:[
+      {kr:'그는 내가 도와준 사람이다.', en:'He is the man whom I helped.'},
+      {kr:'이곳은 내가 태어난 집이다.', en:'This is the house where I was born.'},
+      {kr:'나는 우리에게 영어를 가르쳐주는 똑똑한 선생님이 있다.', en:'I have a smart teacher who teaches us English.'},
+    ] },
+  { id:'c-adv', title:'19. 부사절', desc:'"종속접속사+S+V"가 문장 전체를 수식하는 것.',
+    theory:'when(~할 때), because(~때문에), if(~라면) 등 종속접속사가 이끌며, 문장 전체(=주절)를 꾸며줍니다.',
+    quizItems:[ {q:'부사절은 문장에서 무엇을 수식하나요?', opts:['명사만','문장 전체','형용사만'], answer:1,
+      explain:'부사절은 부사와 마찬가지로 문장 전체(주절)를 수식해요.'} ],
+    items:[
+      {kr:'내가 어렸을 때, 나는 잘생겼었다.', en:'When I was young, I was handsome.'},
+      {kr:'나는 그녀가 친절하기 때문에 그녀를 좋아한다.', en:'I like her because she is kind.'},
+      {kr:'네가 자세히 본다면, 너는 많은 별을 볼 수 있다.', en:'If you look closely, you can see many stars.'},
+    ] },
+];
+
+const VERBAL_SECTION = {
+  id:'v-verbal', title:'20. to부정사 · 동명사 · 분사', desc:'동사에서 나왔지만 명사/형용사/부사 역할을 하는 "준동사"들이에요.',
+  theory:`<b>to부정사</b>(to+동사원형): 명사구(~하는 것) / 형용사구(~하는, 명사 뒤 수식) / 부사구(~하기 위해).<br>
+    <b>동명사</b>(Ving): 명사구(~하는 것)로만 쓰이고, 전치사 뒤에도 올 수 있어요.<br>
+    <b>분사구문</b>: 부사절에서 접속사를 지우고 동사에 ing를 붙여 만든 부사구(~하면서, ~해서).`,
+  quizItems:[
+    {q:'동명사(Ving)는 전치사의 목적어로 쓰일 수 있나요?', opts:['가능하다','불가능하다'], answer:0,
+     explain:'동명사는 명사 역할을 완전히 하므로 전치사 뒤에도 올 수 있어요. (to부정사는 불가능!)'},
+  ],
+  items:[
+    {kr:'밤에 수영하는 것은 위험하다.', en:'Swimming at night is dangerous.'},
+    {kr:'영어로 편지를 쓰는 것은 도움이 된다.', en:'To write a letter in English is helpful.'},
+    {kr:'피곤해서, 나는 일찍 잤다.', en:'Being tired, I went to bed early.'},
+  ]
+};
+
+/* ============ STORAGE / UTIL ============ */
+const STORAGE_KEY = 'eng-kitty-progress-v1';
+let progress = {};
+function keyFor(sid, idx){ return sid + ':' + idx; }
+async function loadProgress(){
+  try{ const res = await window.storage.get(STORAGE_KEY, false); if(res && res.value) progress = JSON.parse(res.value); }
+  catch(e){ progress = {}; }
+}
+async function saveProgress(){ try{ await window.storage.set(STORAGE_KEY, JSON.stringify(progress), false); }catch(e){} }
+function normalize(s){ return s.toLowerCase().replace(/[.,!?'"“”’‘]/g,'').replace(/\s+/g,' ').trim(); }
+function diffWords(userText, modelText){
+  const u = normalize(userText).split(' ').filter(Boolean);
+  const m = normalize(modelText).split(' ').filter(Boolean);
+  const uSet = {}; u.forEach(w=>{ uSet[w]=(uSet[w]||0)+1; });
+  let matchCount = 0;
+  const spans = m.map(w=>{ if(uSet[w]>0){ uSet[w]--; matchCount++; return {w,match:true}; } return {w,match:false}; });
+  const sim = m.length ? Math.round((matchCount/m.length)*100) : 0;
+  return {spans, sim};
+}
+
+/* ============ RENDER: sentence card ============ */
+function renderSentenceCard(sec, item, idx, keyPrefix){
+  const key = keyFor(keyPrefix || sec.id, idx);
+  const withForm = !!sec.withForm && item.form !== undefined;
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.dataset.num = String(idx+1).padStart(2,'0');
+  card.innerHTML = `
+    <div class="kr-prompt">${item.kr}</div>
+    ${withForm ? `<div class="formpick" data-key="${key}">${[1,2,3,4,5].map(n=>`<button data-n="${n}">${n}형식</button>`).join('')}</div>
+    <div class="form-explain"></div>` : ''}
+    <textarea placeholder="영어로 작문해보세요... 🐱"></textarea>
+    <div class="row">
+      <button class="btn check">정답과 비교</button>
+      <button class="btn secondary reveal">모범 답안 보기</button>
+      <button class="btn done-toggle">학습 완료로 표시</button>
+    </div>
+    <div class="feedback">
+      <span class="lbl">MODEL ANSWER</span>
+      <div class="model">${item.en}</div>
+      <span class="lbl">단어 대조 (초록 = 일치, 분홍 = 모범답안에만 있음)</span>
+      <div class="diffline"></div>
+      <div style="margin-top:6px;">일치율: <span class="simscore">-</span></div>
+    </div>
+  `;
+  const p = progress[key] || {};
+  const ta = card.querySelector('textarea');
+  const feedback = card.querySelector('.feedback');
+  const diffLine = card.querySelector('.diffline');
+  const simscore = card.querySelector('.simscore');
+  const doneBtn = card.querySelector('.done-toggle');
+
+  if(p.text) ta.value = p.text;
+  if(p.done){ doneBtn.classList.add('on'); doneBtn.textContent = '✓ 완료됨'; }
+
+  if(withForm){
+    const formExplain = card.querySelector('.form-explain');
+    const formButtons = card.querySelectorAll('.formpick button');
+    if(p.formChoice){
+      formButtons.forEach(b=>{
+        const n = Number(b.dataset.n); b.disabled = true;
+        if(n === item.form) b.classList.add('correct');
+        else if(n === p.formChoice) b.classList.add('wrong');
+      });
+      formExplain.textContent = item.why; formExplain.classList.add('show');
+    }
+    formButtons.forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const n = Number(b.dataset.n);
+        formButtons.forEach(x=>x.disabled = true);
+        if(n === item.form){ b.classList.add('correct'); }
+        else{ b.classList.add('wrong'); formButtons.forEach(x=>{ if(Number(x.dataset.n)===item.form) x.classList.add('correct'); }); }
+        formExplain.textContent = item.why; formExplain.classList.add('show');
+        progress[key] = Object.assign({}, progress[key], {formChoice:n, formCorrect:(n===item.form)});
+        saveProgress(); refreshHeaderFor(sec); updateOverall();
+      });
+    });
+  }
+
+  function runCheck(){
+    const {spans, sim} = diffWords(ta.value, item.en);
+    diffLine.innerHTML = spans.map(s=>`<span class="${s.match?'match':'miss'}">${s.w}</span>`).join(' ');
+    simscore.textContent = sim + '%';
+    feedback.classList.add('show');
+    progress[key] = Object.assign({}, progress[key], {text: ta.value});
+    saveProgress();
+  }
+  card.querySelector('.check').addEventListener('click', runCheck);
+  card.querySelector('.reveal').addEventListener('click', ()=>{
+    feedback.classList.add('show');
+    diffLine.innerHTML = '<span class="match">' + item.en + '</span>';
+    simscore.textContent = '—';
+  });
+  doneBtn.addEventListener('click', ()=>{
+    const cur = progress[key] || {};
+    cur.done = !cur.done; cur.text = ta.value;
+    progress[key] = cur;
+    doneBtn.classList.toggle('on', cur.done);
+    doneBtn.textContent = cur.done ? '✓ 완료됨' : '학습 완료로 표시';
+    saveProgress(); refreshHeaderFor(sec); updateOverall();
+  });
+  ta.addEventListener('blur', ()=>{
+    const cur = progress[key] || {}; cur.text = ta.value; progress[key] = cur; saveProgress();
+  });
+  return card;
+}
+
+/* ============ RENDER: quiz card ============ */
+function renderQuizCard(sec, item, idx, prefix){
+  const key = keyFor((prefix||sec.id) + '-q', idx);
+  const card = document.createElement('div');
+  card.className = 'qcard';
+  card.dataset.num = 'Q' + String(idx+1).padStart(2,'0');
+  card.innerHTML = `
+    <div class="qtext">${item.q}</div>
+    <div class="qopts">${item.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>
+    <div class="qexplain">${item.explain}</div>
+  `;
+  const p = progress[key] || {};
+  const buttons = card.querySelectorAll('.qopts button');
+  const explain = card.querySelector('.qexplain');
+  if(p.choice !== undefined){
+    buttons.forEach(b=>{
+      const i = Number(b.dataset.i); b.disabled = true;
+      if(i === item.answer) b.classList.add('correct');
+      else if(i === p.choice) b.classList.add('wrong');
+    });
+    explain.classList.add('show');
+  }
+  buttons.forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const i = Number(b.dataset.i);
+      buttons.forEach(x=>x.disabled=true);
+      if(i === item.answer) b.classList.add('correct');
+      else{ b.classList.add('wrong'); buttons.forEach(x=>{ if(Number(x.dataset.i)===item.answer) x.classList.add('correct'); }); }
+      explain.classList.add('show');
+      progress[key] = {choice:i, correct:(i===item.answer), done:true};
+      saveProgress(); refreshHeaderFor(sec); updateOverall();
+    });
+  });
+  return card;
+}
+
+/* ============ SECTION BUILD ============ */
+const ALL_SECTIONS = [];
+const NAV_GROUPS = [
+  {label:'🐾 품사', ids:[]},
+  {label:'🎀 구성요소 & 형식', ids:[]},
+  {label:'🐾 구', ids:[]},
+  {label:'🎀 절', ids:[]},
+  {label:'🐾 준동사', ids:[]},
+  {label:'🎀 실전', ids:[]},
+];
+
+function makeFormulaLine(formula){
+  const div = document.createElement('div'); div.className='formula-line';
+  formula.forEach((f,i)=>{
+    if(i>0){ const p=document.createElement('span'); p.className='fplus'; p.textContent='+'; div.appendChild(p); }
+    const b = document.createElement('span'); b.className='fblk ' + f; b.textContent = f;
+    div.appendChild(b);
+  });
+  return div;
+}
+
+function buildSection(def){
+  const wrap = document.createElement('section');
+  wrap.className = 'sheet'; wrap.id = 'sheet-' + def.id;
+  const head = document.createElement('div');
+  head.innerHTML = `
+    <div class="sheet-head"><h2>${def.title}</h2><span class="scale" id="scale-${def.id}">0 / 0 완료</span></div>
+    <p class="sheet-desc">${def.desc}</p>
+  `;
+  wrap.appendChild(head);
+  if(def.formula) wrap.appendChild(makeFormulaLine(def.formula));
+  if(def.theory){ const t = document.createElement('div'); t.className='theory'; t.innerHTML = def.theory; wrap.appendChild(t); }
+  const ruler = document.createElement('div'); ruler.className='ruler'; ruler.id = 'ruler-' + def.id;
+  wrap.appendChild(ruler);
+
+  if(def.quizItems){ def.quizItems.forEach((qi, qidx)=> wrap.appendChild(renderQuizCard(def, qi, qidx))); }
+
+  if(def.kind === 'quiz'){
+    def.items.forEach((item, idx)=> wrap.appendChild(renderQuizCard(def, item, idx, def.id+'-main')));
+  } else if(def.kind === 'compare'){
+    def.items.forEach((pair, idx)=>{
+      const outer = document.createElement('div'); outer.className='card'; outer.dataset.num = 'PAIR ' + String(idx+1).padStart(2,'0');
+      const noteEl = document.createElement('p'); noteEl.style.cssText='font-size:13px;line-height:1.6;margin:6px 0 16px;';
+      noteEl.innerHTML = pair.note;
+      outer.appendChild(noteEl);
+      const grid = document.createElement('div'); grid.className='compare-pair';
+      const leftHalf = document.createElement('div'); leftHalf.className='half'; leftHalf.innerHTML = '<h4>A</h4>';
+      leftHalf.appendChild(renderSentenceCard(def, pair.left, idx*2, def.id));
+      const rightHalf = document.createElement('div'); rightHalf.className='half'; rightHalf.innerHTML = '<h4>B</h4>';
+      rightHalf.appendChild(renderSentenceCard(def, pair.right, idx*2+1, def.id));
+      grid.appendChild(leftHalf); grid.appendChild(rightHalf);
+      outer.appendChild(grid);
+      wrap.appendChild(outer);
+    });
+  } else {
+    def.items.forEach((item, idx)=> wrap.appendChild(renderSentenceCard(def, item, idx)));
+  }
+  return wrap;
+}
+
+function sectionItemCount(def){
+  let n = def.items ? (def.kind==='compare' ? def.items.length*2 : def.items.length) : 0;
+  if(def.quizItems) n += def.quizItems.length;
+  return n;
+}
+function sectionStats(def){
+  let done=0;
+  const mainTotal = def.items ? (def.kind==='compare' ? def.items.length*2 : def.items.length) : 0;
+  for(let idx=0; idx<mainTotal; idx++){
+    const p = progress[keyFor(def.kind==='quiz' ? (def.id+'-main') : def.id, idx)];
+    if(p && (def.kind==='quiz' ? p.done : p.done)) done++;
+  }
+  let quizDone=0;
+  if(def.quizItems){
+    def.quizItems.forEach((_,qidx)=>{ const p = progress[keyFor(def.id+'-q', qidx)]; if(p && p.done) quizDone++; });
+  }
+  return {done: done+quizDone, total: sectionItemCount(def)};
+}
+function refreshHeaderFor(def){
+  const stats = sectionStats(def);
+  const scaleEl = document.getElementById('scale-' + def.id);
+  if(scaleEl) scaleEl.textContent = stats.done + ' / ' + stats.total + ' 완료';
+  const ruler = document.getElementById('ruler-' + def.id);
+  if(!ruler) return;
+  ruler.innerHTML = '';
+  const mainTotal = def.items ? (def.kind==='compare' ? def.items.length*2 : def.items.length) : 0;
+  if(def.quizItems){
+    def.quizItems.forEach((_,qidx)=>{
+      const t = document.createElement('span'); t.className='paw'; t.textContent='🐾';
+      const p = progress[keyFor(def.id+'-q', qidx)];
+      if(p && p.correct) t.classList.add('correct'); else if(p && p.done) t.classList.add('done');
+      ruler.appendChild(t);
+    });
+  }
+  for(let idx=0; idx<mainTotal; idx++){
+    const t = document.createElement('span'); t.className='paw'; t.textContent='🐾';
+    const p = progress[keyFor(def.kind==='quiz' ? (def.id+'-main') : def.id, idx)];
+    if(def.kind==='quiz'){ if(p && p.correct) t.classList.add('correct'); else if(p && p.done) t.classList.add('done'); }
+    else{ if(p && p.done && (p.formCorrect === undefined || p.formCorrect)) t.classList.add('correct'); else if(p && (p.done||p.formChoice)) t.classList.add('done'); }
+    ruler.appendChild(t);
+  }
+}
+function updateOverall(){
+  let done=0, total=0;
+  ALL_SECTIONS.forEach(def=>{ const s = sectionStats(def); done+=s.done; total+=s.total; });
+  document.getElementById('overallScore').textContent = done + ' / ' + total + ' 완료';
+}
+
+function buildNav(){
+  const navWrap = document.getElementById('navWrap');
+  navWrap.innerHTML = '';
+  NAV_GROUPS.forEach(group=>{
+    if(group.ids.length === 0) return;
+    const gwrap = document.createElement('div'); gwrap.className='navgroup';
+    const label = document.createElement('div'); label.className='glabel'; label.textContent = group.label;
+    gwrap.appendChild(label);
+    const nav = document.createElement('nav'); nav.className='sheetnav';
+    group.ids.forEach(id=>{
+      const def = ALL_SECTIONS.find(s=>s.id===id);
+      const b = document.createElement('button');
+      b.textContent = def.title.replace(/^\d+\.\s*/, '');
+      b.dataset.id = id;
+      b.addEventListener('click', ()=> showSection(id));
+      nav.appendChild(b);
+    });
+    gwrap.appendChild(nav);
+    navWrap.appendChild(gwrap);
+  });
+}
+function showSection(id){
+  document.querySelectorAll('section.sheet').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sheet-' + id).classList.add('active');
+  document.querySelectorAll('nav.sheetnav button').forEach(b=> b.classList.toggle('active', b.dataset.id===id));
+}
+
+async function init(){
+  await loadProgress();
+
+  POS_SECTIONS.forEach(s=>{ ALL_SECTIONS.push(s); NAV_GROUPS[0].ids.push(s.id); });
+
+  ALL_SECTIONS.push(QUIZ_SECTIONS.components); NAV_GROUPS[1].ids.push('components');
+  FORM_SECTIONS.forEach(s=>{ ALL_SECTIONS.push(s); NAV_GROUPS[1].ids.push(s.id); });
+
+  PHRASE_SECTIONS.forEach(s=>{ ALL_SECTIONS.push(s); NAV_GROUPS[2].ids.push(s.id); });
+  CLAUSE_SECTIONS.forEach(s=>{ ALL_SECTIONS.push(s); NAV_GROUPS[3].ids.push(s.id); });
+
+  ALL_SECTIONS.push(VERBAL_SECTION); NAV_GROUPS[4].ids.push(VERBAL_SECTION.id);
+
+  const compareDef = { id:'compare45', kind:'compare', title:'21. 4형식 vs 5형식 구별',
+    desc:'같은 모양의 문장도 목적어 관계에 따라 형식이 달라져요. A/B를 비교해보세요.', items: COMPARE_PAIRS };
+  const finalDef = { id:'final', kind:'sentence', withForm:true, title:'22. 종합 실전',
+    desc:'1~5형식이 섞여 있어요. 형식을 먼저 판별한 뒤 영작해보세요.', items: FINAL_ITEMS };
+  ALL_SECTIONS.push(compareDef); NAV_GROUPS[5].ids.push('compare45');
+  ALL_SECTIONS.push(finalDef); NAV_GROUPS[5].ids.push('final');
+
+  const main = document.getElementById('main');
+  ALL_SECTIONS.forEach(def=> main.appendChild(buildSection(def)));
+  buildNav();
+  ALL_SECTIONS.forEach(refreshHeaderFor);
+  updateOverall();
+  showSection(ALL_SECTIONS[0].id);
+}
+init();
+</script>
+</body>
+</html>
